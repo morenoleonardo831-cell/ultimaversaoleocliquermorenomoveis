@@ -1,0 +1,597 @@
+:root {
+  --bg: #fff4cc;
+  --panel: #ffffff;
+  --text: #1d1b3a;
+  --muted: #4f46e5;
+  --primary: #ff5a1f;
+  --primary-strong: #ff2d55;
+  --border: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #00e5ff 0%, #8b5cf6 45%, #ff4d6d 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+label,
+strong {
+  color: var(--text);
+}
+
+.app-shell {
+  width: 100vw;
+  max-width: 430px;
+  min-width: 320px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 10px 10px 16px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tab-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 6px 2px 10px;
+  margin-bottom: 10px;
+  background: rgba(12, 19, 60, 0.9);
+  backdrop-filter: blur(6px);
+  scrollbar-width: thin;
+}
+
+.tab-button,
+button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffe27a;
+  color: #1f1147;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tab-button {
+  flex: 0 0 auto;
+}
+
+.tab-button.active,
+button.primary,
+.main-click {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+
+.ghost {
+  background: #ffffff;
+  color: #1f1147;
+  border: 1px solid #8b5cf6;
+}
+
+.tab-panel {
+  display: none;
+  background: #fff7f0;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 22px rgba(28, 22, 77, 0.25);
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.status-panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1f1147;
+}
+
+.balance-panel {
+  display: grid;
+}
+
+#balanceAmount {
+  font-size: 24px;
+  color: #d81b60;
+}
+
+.main-click {
+  width: min(78vw, 260px);
+  height: min(78vw, 260px);
+  margin: 6px auto 14px;
+  padding: 20px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(90deg, #ff2d55 0%, #ff7a00 100%);
+  transition: transform 0.12s ease, filter 0.16s ease;
+  box-shadow: 0 14px 26px rgba(216, 27, 96, 0.35);
+}
+
+.main-click.click-anim {
+  transform: scale(0.975);
+  filter: brightness(1.08);
+}
+
+.subtext,
+.stats-note,
+.travel-note,
+.bank-note,
+.business-note,
+.upgrade-note {
+  color: #312e81;
+  font-size: 12px;
+}
+
+.calendar-panel,
+.revenue-panel,
+.stats-grid,
+.bank-grid,
+.business-grid,
+.vehicle-grid,
+.travel-destination-grid,
+.crypto-gpu-grid,
+.crypto-slot-grid,
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-row,
+.revenue-panel > div,
+.stats-card,
+.bank-card,
+.upgrade-card,
+.business-card,
+.vehicle-card,
+.travel-card,
+.crypto-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff4d6;
+}
+
+.store h2,
+.stats-panel h2,
+.business-panel h2,
+.vehicle-panel h2,
+.crypto-panel h2 {
+  margin: 0 0 10px;
+}
+
+.upgrade-row,
+.transfer-row,
+.crypto-sell-row,
+.business-main,
+.card-header,
+.travel-tab-bar,
+.vehicle-tab-bar,
+.character-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.business-main,
+.transfer-row {
+  align-items: stretch;
+}
+
+.business-main > div {
+  flex: 1 1 100%;
+}
+
+.farm-card {
+  background: linear-gradient(165deg, #fff9db 0%, #e7f7d3 100%);
+  border-color: #b7d77b;
+}
+
+.farm-card .business-title {
+  color: #2f5d1b;
+}
+
+.farm-card .upgrade-action {
+  background: #5b8f29;
+  border-color: #365d12;
+  color: #fff;
+}
+
+.farm-card .upgrade-action:disabled {
+  opacity: 0.55;
+}
+
+.buy-business,
+.upgrade-business,
+#clickUpgradeBtn,
+#transferButton,
+#cryptoSellBtn {
+  width: 100%;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  color: #1f1147;
+  background: #fffef8;
+}
+
+.tax-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 999;
+  background: rgba(2, 6, 23, 0.5);
+}
+
+.tax-overlay.active {
+  display: flex;
+}
+
+.tax-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff7e6;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.travel-subpanel,
+.vehicle-tab-panel,
+.invest-subpanel {
+  display: none;
+}
+
+.travel-subpanel.active,
+.vehicle-tab-panel.active,
+.invest-subpanel.active {
+  display: block;
+}
+
+.travel-tab-bar .travel-subtab,
+.vehicle-tab-bar .tab-button {
+  flex: 1;
+}
+
+.character-builder {
+  display: grid;
+  gap: 12px;
+}
+
+.avatar-preview {
+  background: #ffeab3;
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.avatar-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 20%, #fff8d6 0%, #ffd36e 100%);
+  overflow: hidden;
+}
+
+.avatar-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.control-group h3 {
+  margin: 8px 0 6px;
+}
+
+.sub-label {
+  display: block;
+  margin: 4px 0;
+  color: #312e81;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.avatar-option {
+  width: 100%;
+  background: #fff;
+  color: #1f1147;
+  border: 1px solid #c4b5fd;
+  text-transform: capitalize;
+}
+
+.color-grid .avatar-option {
+  position: relative;
+  padding-left: 36px;
+}
+
+.color-grid .avatar-option::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #111827;
+  background: var(--swatch, #fff);
+}
+
+.avatar-option.active {
+  background: #ff5a1f;
+  border-color: #ff2d55;
+  color: #fff;
+}
+
+.status-text {
+  margin: 4px 0 0;
+  color: #7c2d12;
+  font-weight: 700;
+}
+
+.achievement-card.locked {
+  opacity: 0.7;
+  filter: grayscale(0.35);
+}
+
+.achievement-card.unlocked {
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.2);
+}
+
+.click-float-text {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 1300;
+  animation: clickFloatUp 820ms ease-out forwards;
+}
+
+@keyframes clickFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -58%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -150%);
+  }
+}
+
+.flight-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 20, 0.55);
+  z-index: 1200;
+  padding: 12px;
+}
+
+.flight-overlay.active {
+  display: flex;
+}
+
+.flight-stage {
+  width: min(430px, 100%);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1f3d8f 0%, #5aa8ff 58%, #9bd0ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  position: relative;
+  min-height: 220px;
+}
+
+.flight-message-box {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  background: rgba(4, 9, 28, 0.45);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.flight-message-box p {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.flight-message-box span {
+  display: block;
+  margin-top: 2px;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.flight-sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.35), transparent 45%);
+}
+
+.flight-runway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 36px;
+  height: 42px;
+  background: linear-gradient(180deg, #2b2e39 0%, #1f2230 100%);
+  border-top: 2px solid #6b7280;
+}
+
+.flight-runway::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    to right,
+    #f8fafc 0 12px,
+    transparent 12px 26px
+  );
+}
+
+.flight-plane {
+  position: absolute;
+  left: 14px;
+  bottom: 66px;
+  font-size: 34px;
+  line-height: 1;
+  transform: translate(0, 0) rotate(4deg);
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.flight-plane.animate {
+  animation: planeTakeoff var(--takeoff-duration, 2800ms) cubic-bezier(0.22, 0.8, 0.24, 1) forwards;
+}
+
+.flight-speed-lines {
+  position: absolute;
+  left: 22px;
+  bottom: 72px;
+  display: none;
+  z-index: 4;
+}
+
+.flight-speed-lines.active {
+  display: block;
+}
+
+.flight-speed-lines span {
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: 3px 0;
+  background: rgba(255, 255, 255, 0.9);
+  animation: speedLine 380ms linear infinite;
+}
+
+.flight-speed-lines span:nth-child(2) {
+  width: 22px;
+  animation-delay: 90ms;
+}
+
+.flight-speed-lines span:nth-child(3) {
+  width: 15px;
+  animation-delay: 180ms;
+}
+
+.flight-progress-wrap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(4, 9, 28, 0.28);
+  overflow: hidden;
+}
+
+.flight-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e 0%, #86efac 100%);
+  transition: width 80ms linear;
+}
+
+@keyframes planeTakeoff {
+  0% {
+    transform: translate(0, 0) rotate(3deg) scale(1);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(95px, -2px) rotate(2deg) scale(1.02);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(210px, -42px) rotate(-10deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(390px, -188px) rotate(-22deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes speedLine {
+  from {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+}

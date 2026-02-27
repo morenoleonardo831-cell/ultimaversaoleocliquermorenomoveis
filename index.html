@@ -1,0 +1,906 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Last Chance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="tab-bar">
+      <button class="tab-button active" data-tab="gameTab">Jogo</button>
+      <button class="tab-button" data-tab="characterTab">Criar Personagem</button>
+      <button class="tab-button" data-tab="bankTab">BTG Bank</button>
+      <button class="tab-button" data-tab="rankingTab">Ranking</button>
+      <button class="tab-button" data-tab="statsTab">Estatísticas</button>
+      <button class="tab-button" data-tab="cryptoTab">Cripto</button>
+      <button class="tab-button" data-tab="businessTab">Empresas</button>
+      <button class="tab-button" data-tab="investmentsTab">Investimentos</button>
+      <button class="tab-button" data-tab="premiumBusinessTab">Empresas Premium</button>
+      <button class="tab-button" data-tab="realEstateTab">Imobiliario</button>
+      <button class="tab-button" data-tab="farmTab">Fazendas</button>
+      <button class="tab-button" data-tab="vehicleTab">Veículos</button>
+      <button class="tab-button" data-tab="travelTab">Viagens</button>
+      <button class="tab-button" data-tab="achievementsTab">Premios</button>
+      <button class="tab-button" data-tab="adminTab">Admin</button>
+    </div>
+
+    <div class="tab-panel active" id="gameTab">
+      <div class="top-actions">
+        <button class="ghost reset-button" id="resetGameButton">Reiniciar progresso</button>
+      </div>
+      <header class="status-panel">
+        <p class="eyebrow">The Last Chance</p>
+        <div class="balance-panel">
+          <span class="subtext">Saldo total</span>
+          <strong id="balanceAmount">R$ 0</strong>
+          <span class="subtext" id="perClickLabel">+1 por clique</span>
+        </div>
+      </header>
+
+      <button class="main-click" id="clickButton">Clique para ganhar</button>
+
+    <section class="calendar-panel">
+      <div class="calendar-row">
+        <span>Dias passados</span>
+        <strong id="dayTotal">0</strong>
+      </div>
+      <div class="calendar-row">
+        <span>Dia do mês</span>
+        <strong id="dayOfMonth">1</strong>
+      </div>
+      <div class="calendar-row">
+        <span>Mês</span>
+        <strong id="monthName">Janeiro</strong>
+      </div>
+      <div class="calendar-row">
+        <span>Ano</span>
+        <strong id="yearCount">1</strong>
+      </div>
+    </section>
+    <button id="skipMonthButton">Pular mês</button>
+
+    <section class="revenue-panel">
+      <div>
+        <span>Faturamento do mês</span>
+        <strong id="monthRevenue">R$ 0</strong>
+      </div>
+      <div>
+        <span>Faturamento anual</span>
+        <strong id="yearRevenue">R$ 0</strong>
+      </div>
+    </section>
+    <section class="revenue-panel">
+      <div>
+        <span>Evento anual</span>
+        <strong id="annualEventTitle">Sem evento</strong>
+      </div>
+      <div>
+        <span>Impacto</span>
+        <strong id="annualEventImpact">Sem impacto este ano</strong>
+      </div>
+    </section>
+
+      <section class="store">
+        <h2>Loja de melhorias</h2>
+        <div class="upgrade-grid">
+          <article class="upgrade-card" id="clickUpgrade">
+          <h3> Clique melhorado </h3>
+          <p>Adiciona +1 moeda ao valor base por clique.</p>
+          <div class="upgrade-row">
+            <span class="upgrade-cost">Custo: <strong id="clickCost">50</strong></span>
+            <button class="upgrade-action" id="clickUpgradeBtn">Comprar</button>
+          </div>
+          <p class="upgrade-value">Comprados: <span id="clickLevel">0</span>/<span id="clickLimit">1000</span></p>
+        </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="characterTab">
+      <section class="character-builder">
+        <div class="preview-column">
+          <h2>Preview do personagem</h2>
+          <div class="avatar-preview" aria-live="polite">
+            <div class="avatar-stage">
+              <img id="bodyLayer" class="avatar-layer" alt="Camada do corpo" />
+              <img id="clothingLayer" class="avatar-layer" alt="Camada da roupa" />
+              <img id="headLayer" class="avatar-layer" alt="Camada da cabeça" />
+              <img id="eyesLayer" class="avatar-layer" alt="Camada dos olhos" />
+              <img id="hairLayer" class="avatar-layer" alt="Camada do cabelo" />
+              <img id="accessoryLayer" class="avatar-layer" alt="Camada do acessório" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-column">
+          <div class="control-group">
+            <h3>Corpo</h3>
+            <div id="bodyOptions" class="option-grid"></div>
+          </div>
+
+          <div class="control-group">
+            <h3>Roupas</h3>
+            <div id="clothingOptions" class="option-grid"></div>
+          </div>
+
+          <div class="control-group">
+            <h3>Cabelo</h3>
+            <span class="sub-label">Estilo</span>
+            <div id="hairStyleOptions" class="option-grid"></div>
+            <span class="sub-label">Cor</span>
+            <div id="hairColorOptions" class="option-grid color-grid"></div>
+          </div>
+
+          <div class="control-group">
+            <h3>Olhos</h3>
+            <span class="sub-label">Estilo</span>
+            <div id="eyeStyleOptions" class="option-grid"></div>
+            <span class="sub-label">Cor</span>
+            <div id="eyeColorOptions" class="option-grid color-grid"></div>
+          </div>
+
+          <div class="control-group">
+            <h3>Acessórios</h3>
+            <div id="accessoryOptions" class="option-grid"></div>
+          </div>
+
+          <div class="character-actions">
+            <button class="primary" id="randomizeAvatar">Aleatório</button>
+            <button class="primary" id="saveAvatar">Salvar</button>
+            <button class="ghost" id="backToGame">Voltar</button>
+            <p id="characterStatus" class="status-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="tax-overlay" id="taxOverlay" aria-hidden="true">
+      <div class="tax-card">
+        <h3>Receita Federal</h3>
+        <p id="taxMessage">Fechamento anual de imposto.</p>
+        <p>Faturamento anual: <strong id="taxAnnual">R$ 0</strong></p>
+        <p>Alíquota renda: <strong id="taxRate">0%</strong></p>
+        <p>Imposto de renda anual: <strong id="taxIncomeAmount">R$ 0</strong></p>
+        <p>IPVA anual (carros): <strong id="taxIpvaAmount">R$ 0</strong></p>
+        <p>Total anual em BRL: <strong id="taxAmount">R$ 0</strong></p>
+        <p>Imposto anual de aviões (15%): <strong id="taxPlaneUsdAmount">$ 0.00</strong></p>
+        <button id="taxPayButton">Pagar impostos em BRL</button>
+        <button id="taxPayPlaneButton">Pagar imposto dos aviões (USD)</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="bankTab">
+      <section class="bank-section">
+        <h2>BTG Bank</h2>
+        <div class="bank-grid">
+          <article class="bank-card">
+            <p>Conta Corrente (BRL)</p>
+            <strong id="checkingBalance">R$ 0</strong>
+          </article>
+          <article class="bank-card">
+            <p>Conta Investimentos (BRL)</p>
+            <strong id="investmentBalance">R$ 0</strong>
+          </article>
+          <article class="bank-card">
+            <p>Conta Global (USD)</p>
+            <strong id="usdBalance">$ 0</strong>
+            <span>Conversão: 1 USD = R$ <strong id="usdRate">5.00</strong></span>
+          </article>
+        </div>
+
+        <div class="bank-transfer">
+          <div class="transfer-row">
+            <label for="sourceAccount">Origem</label>
+            <select id="sourceAccount">
+              <option value="checking">Conta Corrente</option>
+              <option value="investment">Investimentos</option>
+              <option value="usd">Conta Global (USD)</option>
+            </select>
+          </div>
+          <div class="transfer-row">
+            <label for="destinationAccount">Destino</label>
+            <select id="destinationAccount">
+              <option value="investment">Investimentos</option>
+              <option value="checking">Conta Corrente</option>
+              <option value="usd">Conta Global (USD)</option>
+            </select>
+          </div>
+          <div class="transfer-row">
+            <label for="transferAmount">Valor</label>
+            <input type="number" id="transferAmount" min="0" placeholder="Digite o valor" />
+          </div>
+          <button id="transferButton">Transferir</button>
+          <p class="bank-note">Transferências BRL?USD usam conversão com a cotação exibida.</p>
+        </div>
+      </section>
+    </div>
+    <div class="tab-panel" id="rankingTab">
+      <section class="ranking-status">
+        <div>
+          <span class="subtext">Seu patrimônio total</span>
+          <strong id="rankingPlayerWealth">R$ 0</strong>
+        </div>
+        <div class="ranking-status-meta">
+          <p>
+            Meta 15º Mundo: <strong id="rankingGapWorld">R$ 0</strong>
+          </p>
+        </div>
+        <div>
+          <span class="subtext">Cotação exibida</span>
+          <strong id="rankingUsdRate">R$ 5,00</strong>
+          <span class="subtext">USD ? BRL</span>
+        </div>
+        <p class="ranking-note">
+          Valores reais subindo diariamente; quando você alcançar uma dessas fortunas, entra no ranking automaticamente.
+        </p>
+      </section>
+      <section class="ranking-card">
+        <div class="card-header">
+          <h2>Top 15 mais ricos do mundo</h2>
+          <span class="subtext">Fontes: European Business Magazine, CapTrader, beinsure, Forbes</span>
+        </div>
+        <ul id="rankingWorldList" class="ranking-list"></ul>
+      </section>
+    </div>
+    <div class="tab-panel" id="statsTab">
+      <section class="stats-panel">
+        <h2>Estatísticas gerais</h2>
+        <div class="stats-grid">
+          <article class="stats-card">
+            <span>Patrimônio total</span>
+            <strong id="statsTotalWealth">R$ 0</strong>
+          </article>
+          <article class="stats-card">
+            <span>Impostos pagos</span>
+            <strong id="statsTotalTaxes">R$ 0</strong>
+          </article>
+          <article class="stats-card">
+            <span>Saldo BTC</span>
+            <strong id="statsTotalBtc">0 BTC</strong>
+          </article>
+          <article class="stats-card">
+            <span>Saldo USD</span>
+            <strong id="statsTotalUsd">$ 0</strong>
+          </article>
+          <article class="stats-card">
+            <span>Faturamento mensal (negócios)</span>
+            <strong id="statsTotalBusinessMonthly">R$ 0</strong>
+          </article>
+          <article class="stats-card">
+            <span>KM rodados (carros)</span>
+            <strong id="statsTotalCarKm">0 km</strong>
+          </article>
+          <article class="stats-card">
+            <span>Horas de voo (aviões)</span>
+            <strong id="statsTotalFlightHours">0 h</strong>
+          </article>
+        </div>
+        <p class="stats-note">Os totais atualizam em tempo real com os pagamentos de imposto, riquezas e ativos.</p>
+      </section>
+    </div>
+    <div class="tab-panel" id="achievementsTab">
+      <section class="stats-panel">
+        <h2>Premios e Trofeus</h2>
+        <p class="stats-note">Os trofeus so aparecem como desbloqueados quando a conquista for concluida.</p>
+        <div id="achievementsList" class="stats-grid"></div>
+      </section>
+    </div>
+    <div class="tab-panel" id="adminTab">
+      <section class="store admin-panel">
+        <h2>Modo Admin (Teste)</h2>
+        <div class="upgrade-card">
+          <div class="transfer-row">
+            <label for="adminLoginInput">Login</label>
+            <input type="text" id="adminLoginInput" placeholder="login" />
+          </div>
+          <div class="transfer-row">
+            <label for="adminPasswordInput">Senha</label>
+            <input type="password" id="adminPasswordInput" placeholder="senha" />
+          </div>
+          <div class="upgrade-row">
+            <button class="upgrade-action" id="adminLoginButton">Entrar no admin</button>
+            <span class="subtext" id="adminStatusText">Acesso bloqueado.</span>
+          </div>
+          <div class="transfer-row">
+            <label for="adminMoneyInput">Adicionar dinheiro (BRL)</label>
+            <input type="number" id="adminMoneyInput" min="1" step="1" placeholder="1000000" />
+          </div>
+          <button class="upgrade-action" id="adminAddMoneyButton" disabled>Adicionar saldo</button>
+        </div>
+      </section>
+    </div>
+    <div class="tab-panel" id="cryptoTab">
+      <section class="crypto-panel">
+        <header class="crypto-header">
+          <div>
+            <p class="subtext">Saldo em Bitcoin</p>
+            <strong id="cryptoBtcBalance">0 BTC</strong>
+          </div>
+          <div>
+            <p class="subtext">Preço estimado</p>
+            <strong id="cryptoBtcPrice">$ 64.800</strong>
+            <span class="subtext">Atualiza todo dia</span>
+          </div>
+        </header>
+        <div class="crypto-sell">
+          <label for="cryptoSellAmount">Vender BTC para USD</label>
+          <div class="crypto-sell-row">
+            <input type="number" id="cryptoSellAmount" min="0" step="0.000001" placeholder="0.000" />
+            <button id="cryptoSellBtn">Converter para USD</button>
+          </div>
+          <p class="crypto-sell-preview" id="cryptoSellPreview">Valor estimado em USD: $ 0.00</p>
+        </div>
+      </section>
+      <section class="crypto-hub">
+        <div class="crypto-hub-header">
+          <div>
+            <h2>Hub de mineração</h2>
+            <p class="subtext">
+              Slots usados <strong id="cryptoSlotUsed">0</strong>/<strong id="cryptoSlotCapacity">5</strong>
+            </p>
+          </div>
+          <div class="crypto-slot-actions">
+            <button id="cryptoExpandSlot">Comprar slot extra</button>
+            <span class="subtext">Custo: <strong id="cryptoSlotCost">R$ 12.000</strong></span>
+          </div>
+        </div>
+        <div id="cryptoSlotGrid" class="crypto-slot-grid"></div>
+      </section>
+      <section class="crypto-shop">
+        <h2>Loja de placas de vídeo</h2>
+        <div id="cryptoGpuList" class="crypto-gpu-grid"></div>
+      </section>
+    </div>
+    <div class="tab-panel" id="businessTab">
+      <section class="business-panel">
+        <h2>Empresas</h2>
+        <div class="business-grid">
+          <article class="business-card" data-business="smallShop">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Mini cantina comunitária</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="smallShop">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Expansão tática</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="smallShop">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Economia difícil: prepare-se para desembolsos pesados.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="creativeStudio">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Estúdio Criativo Central</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="creativeStudio">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Escala industrial</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="creativeStudio">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Este é um investimento arriscado: o custo sobe rápido.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="automationPlant">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Fábrica Automatizada</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="automationPlant">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Operação precisa</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="automationPlant">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Investimento alto para manter a produção em ritmo intenso.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="financeHub">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Hub Financeiro Global</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="financeHub">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Expansão global</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="financeHub">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Cada passo exige capital enorme, mas aumenta o fluxo significativamente.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="solarFarm">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Fazenda Solar Urbana</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="solarFarm">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Expansão sustentável</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="solarFarm">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Custo alto por nível, mas amplia a geração limpa e o fluxo de dinheiro.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="researchCampus">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Campus de Pesquisa Global</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="researchCampus">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Laboratórios premium</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="researchCampus">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Custos astronômicos por nível, mas com retorno exponencial.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="techIncubator">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Incubadora Tech Global</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="techIncubator">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Escalada de startups</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="techIncubator">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">O custo sobe vertiginosamente para sustentar novos núcleos.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="spaceLogistics">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Logística Orbital</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="spaceLogistics">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Expansão orbital</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="spaceLogistics">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Níveis altos exigem infraestrutura espacial cara.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="bioPharma">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Biopharma Avançada</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="bioPharma">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Pesquisa clínica</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="bioPharma">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Cada nível pede capitais monstruosos, mas multiplica o loot.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="tab-panel" id="investmentsTab">
+      <section class="business-panel">
+        <h2>Investimentos</h2>
+        <div class="travel-tab-bar invest-tab-bar">
+          <button class="travel-subtab active" data-invest-subtab="companies">Empresas</button>
+          <button class="travel-subtab" data-invest-subtab="clubs">Clubes de Futebol</button>
+        </div>
+        <div class="invest-subpanel active" data-invest-panel="companies">
+          <article class="business-card">
+            <p class="business-detail">Renda mensal estimada: <strong id="investmentsMonthlyIncome">R$ 0</strong></p>
+            <p class="business-note">Compra por participacao: 1% ou 5% por ativo. Retorno mensal moderado.</p>
+          </article>
+          <div id="investCompanyList" class="business-grid"></div>
+        </div>
+        <div class="invest-subpanel" data-invest-panel="clubs">
+          <article class="business-card">
+            <p class="business-detail">Renda mensal estimada: <strong id="investmentsMonthlyIncomeClubs">R$ 0</strong></p>
+            <p class="business-note">Clubes com valuations aproximados. Rendimentos menores e mais conservadores.</p>
+          </article>
+          <div id="investClubList" class="business-grid"></div>
+        </div>
+      </section>
+
+    </div>
+    <div class="tab-panel" id="premiumBusinessTab">
+      <section class="business-panel premium">
+        <h2>Empresas Premium</h2>
+        <div class="business-grid">
+          <article class="business-card" data-business="quantumHoldings">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Quantum Holdings</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="quantumHoldings">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Estratégia quântica</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="quantumHoldings">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Venda ativos e reinvista no crescendo do mercado global.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="interstellarBank">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Banco Interestelar Atlas</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="interstellarBank">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Liquidez orbital</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="interstellarBank">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Capital híper concentrado exige renovação constante.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="orbitalPorts">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Portos Orbitais</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="orbitalPorts">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Infra global</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="orbitalPorts">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Nível elevado pede bilhões em manutenção.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="biotechGiant">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Biotech Giant</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="biotechGiant">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Pipeline disruptivo</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="biotechGiant">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Custos milionários por nível, lucro exponencial.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="energyNexus">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Global Energy Nexus</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="energyNexus">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Fusão energética</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="energyNexus">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Capitais gigantes para dominar a energia global.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="diamondAerospace">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Diamond Aerospace</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="diamondAerospace">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Frota lunar</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="diamondAerospace">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Investimento de peso para sustentar viagens corporativas.</p>
+              </div>
+            </div>
+          </article>
+          <article class="business-card" data-business="oceanicInfra">
+            <div class="business-main">
+              <div>
+                <p class="business-title">Oceanic Infra</p>
+                <p class="business-detail">Custo de aquisição: <strong data-field="cost"></strong></p>
+                <p class="business-detail">Salário mensal: <strong data-field="income"></strong></p>
+                <p class="business-note" data-field="status" aria-live="polite"></p>
+              </div>
+              <button class="upgrade-action buy-business" data-business="oceanicInfra">Comprar empresa</button>
+            </div>
+            <div class="business-upgrade">
+              <h3>Reinvestimento</h3>
+              <div class="upgrade-card">
+                <h4>Infra oceânica</h4>
+                <div class="upgrade-row">
+                  <span class="upgrade-cost">Próximo upgrade: <strong data-field="upgrade-cost"></strong></span>
+                  <button class="upgrade-action upgrade-business" data-business="oceanicInfra">Reinvestir</button>
+                </div>
+                <p class="upgrade-value">
+                  Nível atual: <span data-field="upgrade-level">0</span>/<span data-field="upgrade-max">0</span>
+                </p>
+                <p class="upgrade-note" data-field="upgrade-note">Manutenção marítima exigente, mas os ganhos são monstruosos.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="tab-panel" id="realEstateTab">
+      <section class="business-panel">
+        <h2>Mercado Imobiliario Avancado</h2>
+        <article class="business-card">
+          <p class="business-detail">Renda de aluguel mensal: <strong id="realEstateRentalIncome">R$ 0</strong></p>
+          <p class="business-detail">Valor de mercado da carteira: <strong id="realEstateMarketValue">R$ 0</strong></p>
+          <p class="business-detail">Status do mercado: <strong id="realEstateCrisisStatus">Mercado estavel</strong></p>
+          <p class="business-note" id="realEstateEvent">Sem eventos recentes.</p>
+        </article>
+        <article class="business-card" id="rareAuctionCard"></article>
+        <div id="realEstateList" class="business-grid"></div>
+      </section>
+    </div>
+    <div class="tab-panel" id="farmTab">
+      <section class="business-panel">
+        <h2>Imperio Agro</h2>
+        <article class="business-card">
+          <p class="business-detail">Area total: <strong id="farmTotalArea">0 alqueires</strong></p>
+          <p class="business-detail">Valor da terra: <strong id="farmLandValue">R$ 0</strong></p>
+          <p class="business-detail">Renda mensal da safra: <strong id="farmMonthlyIncome">R$ 0</strong></p>
+          <p class="business-detail">Nivel da operacao: <strong id="farmUpgradeLevel">0</strong></p>
+          <p class="business-detail">Tier do imperio: <strong id="farmEmpireTier">Semente</strong></p>
+          <p class="business-note" id="farmEvent">Clima estavel. Expansao sob controle.</p>
+          <div class="upgrade-row">
+            <span class="upgrade-cost">Upgrade operacional: <strong id="farmUpgradeCost">R$ 0</strong></span>
+            <button class="upgrade-action" id="farmUpgradeBtn">Escalar agronegocio</button>
+          </div>
+          <p class="upgrade-note">Cada nivel aumenta produtividade da safra e acelera o crescimento do seu imperio.</p>
+        </article>
+        <div id="farmList" class="business-grid"></div>
+      </section>
+    </div>
+    <div class="tab-panel" id="vehicleTab">
+      <section class="vehicle-panel">
+        <h2>Veículos</h2>
+        <div class="vehicle-tab-bar">
+          <button type="button" class="tab-button" data-vehicle-tab="cars">Loja de carros</button>
+          <button type="button" class="tab-button" data-vehicle-tab="planes">Loja de aviões</button>
+        </div>
+        <div class="vehicle-tab-panel active" data-vehicle-tab-panel="cars">
+          <div class="vehicle-section">
+            <div class="vehicle-grid" id="vehicleCarList"></div>
+          </div>
+        </div>
+        <div class="vehicle-tab-panel" data-vehicle-tab-panel="planes">
+          <div class="vehicle-section">
+            <div class="vehicle-grid" id="vehiclePlaneList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="tab-panel" id="travelTab">
+      <div class="travel-tab-bar">
+        <button class="travel-subtab active" data-travel-subtab="cars">Carros</button>
+        <button class="travel-subtab" data-travel-subtab="planes">Aviões</button>
+      </div>
+      <div class="travel-subpanel active" data-travel-panel="cars">
+        <div class="travel-select">
+          <label for="travelCarSelect">Selecione o carro</label>
+          <select id="travelCarSelect"></select>
+          <p class="travel-note">Distâncias partindo de São Paulo. Combustível: R$ 2 por km (ida e volta incluídos)</p>
+        </div>
+        <div id="travelCarList" class="travel-destination-grid"></div>
+      </div>
+      <div class="travel-subpanel" data-travel-panel="planes">
+        <div class="travel-select">
+          <label for="travelPlaneSelect">Selecione o avião</label>
+          <select id="travelPlaneSelect"></select>
+          <label for="travelPlaneRegion">Filtrar destinos por região</label>
+          <select id="travelPlaneRegion">
+            <option value="all">Todas as regiões</option>
+            <option value="americas">Américas</option>
+            <option value="europe">Europa</option>
+            <option value="middle-east">Oriente Médio</option>
+            <option value="asia">Ásia</option>
+            <option value="africa">África</option>
+            <option value="oceania">Oceania</option>
+          </select>
+          <p class="travel-note">Distâncias partindo de São Paulo. Combustível em USD + custos operacionais por hora de voo</p>
+        </div>
+        <div id="travelPlaneList" class="travel-destination-grid"></div>
+      </div>
+      <section class="travel-log">
+        <h3>Registro recente</h3>
+        <ul id="travelLogList"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="flight-overlay" id="flightOverlay" aria-hidden="true">
+    <div class="flight-stage">
+      <div class="flight-message-box">
+        <p id="flightMessage">Decolando...</p>
+        <span id="flightMeta">Preparando voo</span>
+      </div>
+      <div class="flight-sky"></div>
+      <div class="flight-runway"></div>
+      <div class="flight-plane" id="flightPlane" aria-hidden="true">✈</div>
+      <div class="flight-speed-lines" id="flightSpeedLines" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="flight-progress-wrap">
+        <div class="flight-progress-bar" id="flightProgressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
